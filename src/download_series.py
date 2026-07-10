@@ -16,7 +16,7 @@ istat_sdmx = {
         "agency": "IT1",
         "dataflow": "163_184_DF_DCCN_PILQ_1",
         "version": "1.0",
-        "key": "Q.IT.B1GQ_B_W2_S1.L_2020.Y.",
+        "key": "Q.IT.B1GQ_B_W2_S1.L_2020.Y.2026M5",
     },
     "IPI": {
         "agency": "IT1",
@@ -42,13 +42,13 @@ istat_sdmx = {
         "version": "1.0",
         "key": "M.IT.WAGE_H_GI_21.Y.10.0015",
     },
-    "NIC_XNRG_FOOD": {
+    "NIC": {
         "agency": "IT1",
         "dataflow": "167_745_DF_DCSP_NIC1B2025_6",
         "version": "1.0",
         "key": "M.IT.39.6.TOTXNRG_FOOD",
     },
-    "Production expectations": {
+    "Prod_Exp": {
         "agency": "IT1",
         "dataflow": "111_263_DF_DCSC_FIDIMPRMAN_17",
         "version": "1.0",
@@ -131,3 +131,21 @@ with open(vintage_dir / "metadata.json", "w", encoding="utf-8") as f:
     json.dump(metadata, f, indent=2, ensure_ascii=False)
 
 print(f"Saved {len(datasets)} series and metadata.json to {vintage_dir}")
+
+
+# Final dataframe
+
+varlist = ['GDP.csv','Employment.csv','Income.csv','IPI.csv','NIC.csv','Prod_Exp.csv','Retail.csv']
+
+series_list = []
+
+for var in varlist:
+    serie = (pd.read_csv(vintage_dir / var ,index_col='TIME_PERIOD',parse_dates=True).loc[:, 'OBS_VALUE'])
+    series_list.append(serie)
+
+df = pd.concat(series_list, axis=1, join='outer')
+df.columns = [v.replace('.csv', '') for v in varlist]
+
+df.to_csv(vintage_dir / 'final.csv', index=True)
+
+print('Created final dataset: final.csv')
