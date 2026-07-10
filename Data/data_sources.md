@@ -58,7 +58,7 @@ Indice delle retribuzioni orarie contrattuali, anno base 2021. Monthly.
 
 ### Soft indicators
 
-#### NIC_XNRG_FOOD
+#### NIC
 
 Indice nazionale dei prezzi al consumo (NIC), componente core (esclusi
 energia e alimentari). Monthly.
@@ -66,7 +66,7 @@ energia e alimentari). Monthly.
 - `agency,dataflow,version`: `IT1,167_745_DF_DCSP_NIC1B2025_6,1.0`
 - `key`: `M.IT.39.6.TOTXNRG_FOOD`
 
-#### Production expectations
+#### Prod_Exp
 
 Inchiesta imprese manifatturiere, aspettative di produzione (saldi),
 destagionalizzato, anno base 2021, totale classi dimensionali. Monthly.
