@@ -140,7 +140,8 @@ varlist = ['GDP.csv','Employment.csv','Income.csv','IPI.csv','NIC.csv','Prod_Exp
 series_list = []
 
 for var in varlist:
-    serie = (pd.read_csv(vintage_dir / var ,index_col='TIME_PERIOD',parse_dates=True).loc[:, 'OBS_VALUE'])
+    serie = pd.read_csv(vintage_dir / var, index_col='TIME_PERIOD').loc[:, 'OBS_VALUE']
+    serie.index = serie.index.map(pd.Period).map(lambda p: p.to_timestamp(how='end').normalize())
     series_list.append(serie)
 
 df = pd.concat(series_list, axis=1, join='outer')
