@@ -10,12 +10,18 @@ Nowcasting of Italian quarterly GDP growth with a Kalman-filter / dynamic factor
 
 See `Data/data_sources.md` for the exact ISTAT dataflow/key used for each series.
 
-## Setup
+## Repository structure
 
 ```
-python -m venv ats_venv
-ats_venv\Scripts\activate
-pip install -r requirements.txt
+Data/
+  data_sources.md      ISTAT dataflow/key reference for each series
+  vintages/<run_date>/ dated snapshots: one raw CSV per series, metadata.json, final.csv
+src/
+  download_series.py   pulls series from ISTAT's SDMX API, writes a new vintage
+  matrix.py            builds the state-space matrices for the dynamic factor model
+  analysis.py          Kalman filter, ML parameter estimation, forecasting
+Nowcasting_Italian_GDP.ipynb   loads a vintage, fits the model, evaluates nowcasts
+requirements.txt       pinned dependencies
 ```
 
 No test suite or CI is configured yet — this is a research/experimental project, not production code.
