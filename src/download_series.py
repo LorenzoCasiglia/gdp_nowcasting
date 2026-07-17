@@ -144,7 +144,7 @@ for var in varlist:
     serie.index = serie.index.map(pd.Period).map(lambda p: p.to_timestamp(how='end').normalize())
     series_list.append(serie)
 
-df = pd.concat(series_list, axis=1, join='outer')
+df = pd.concat(series_list, axis=1, join='outer',sort=True)
 df.columns = [v.replace('.csv', '') for v in varlist]
 
 df.to_csv(vintage_dir / 'final.csv', index=True)

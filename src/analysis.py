@@ -46,7 +46,7 @@ class analysis:
         Ps = np.empty(shape=(r,r,t))
         states_filter = np.empty(shape=(r,t))
         covs = np.empty(shape=(n,t))
-        full_covs = np.empty(shape=(n,t))
+        filtered_covs = np.empty(shape=(n,t))
         mse_y = np.empty(shape=(n,n,t))
         loglik = np.empty(shape=(t,1))
 
@@ -89,12 +89,12 @@ class analysis:
             states[:,[i]] = h10
             Ps[:,:,i] = P10
             states_filter[:,[i]] = h11
-            covs[:,[i]] = y_forecasted
-            full_covs[:,[i]] = H.T @ h10
+            covs[:,[i]] = H.T @ h10
+            filtered_covs[:,[i]] = H.T @ h11
             mse_y[:,:,i] = mse
             loglik[i,0] = loglik_value
 
-        return states.T, Ps, states_filter.T, covs.T,full_covs.T, mse_y, loglik
+        return states.T, Ps, states_filter.T, covs.T,filtered_covs.T, mse_y, loglik
     
 
     def ll_estimation(self, startval=None):
@@ -124,12 +124,15 @@ class analysis:
 
         self.F, self.Q, self.H, _ = matrices(x)
 
-        self.states, self.Ps, self.states_filter, self.covs,self.full_covs, self.mse_y, self.loglik = self._kalman_filter(params = x)
+        self.states, self.Ps, self.states_filter, self.covs,self.filtered_covs, self.mse_y, self.loglik = self._kalman_filter(params = x)
 
         self.innovations = self.data.to_numpy() - self.covs
 
     
-    def forecast(self, periods,x):
+    def forecast(self, periods):
+
+        if not hasattr(self, 'states_filter'):
+            raise RuntimeError("recursion() must be run before forecast()")
 
         h = self.states_filter[[-1],:].reshape(-1,1)
 
