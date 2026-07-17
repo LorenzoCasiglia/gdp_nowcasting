@@ -8,6 +8,7 @@
 venv/
 env/
 ENV/
+ats_venv/
 
 # Python cache
 __pycache__/
